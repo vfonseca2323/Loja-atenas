@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja Atenas | Moda Feminina</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="accessibility-bar">
+        <span>Acessibilidade:</span>
+        <button id="btnDecreaseFont">A-</button>
+        <button id="btnIncreaseFont">A+</button>
+        <button id="btnToggleTheme">🌓 Tema</button>
+    </div>
+
+    <header>
+        <div class="logo">LOJA ATENAS</div>
+        <nav>
+            <ul>
+                <li><a href="#produtos">Catálogo</a></li>
+                <li><a href="#produtos">Novidades</a></li>
+                <li><a href="#produtos">Sale</a></li>
+            </ul>
+        </nav>
+        <div class="icons">
+            <span id="userArea" style="cursor:pointer; font-weight: 600; margin-right: 15px;">👤 Login</span>
+            <span id="cartIcon" style="cursor:pointer; font-weight: 600;">🛒 (<span id="cartCount">0</span>)</span>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Nova Coleção</h1>
+            <p>Sinta-se poderosa em qualquer ocasião.</p>
+            <a href="#produtos" class="btn-shop">Comprar Agora</a>
+        </div>
+    </section>
+
+    <main class="container" id="produtos"></main>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeCart">&times;</span>
+            <h2>Seu Carrinho</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <strong>Total: R$ <span id="totalPrice">0,00</span></strong>
+            </div>
+            
+            <div id="pixArea" style="display:none; text-align:center; margin-top:20px;">
+                <p><strong>Pague via PIX:</strong></p>
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=00020101021126580014BR.GOV.BCB.PIX0136123e4567-e89b-12d3-a456-4266554400005204000053039865802BR5911Loja Atenas6009Sao Paulo62070503***6304" alt="QR Code Pix">
+                <p style="font-size: 0.8rem; margin-top: 10px;">Chave Aleatória: lojaatenas@pix.com.br</p>
+                <button class="btn-shop" id="confirmPix" style="width:100%; margin-top:10px;">Simular Pagamento</button>
+            </div>
+
+            <button class="btn-shop" id="checkoutBtn" style="width:100%; margin-top:15px;">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content" style="max-width: 550px;">
+            <span class="close-modal" id="closeLogin">&times;</span>
+            
+            <div class="auth-tabs">
+                <button id="tabLogin" class="active">Login</button>
+                <button id="tabRegister">Cadastro</button>
+            </div>
+
+            <div id="formLogin">
+                <h2>Acesso Restrito</h2>
+                <input type="text" id="loginUser" placeholder="Usuário (6 letras)" class="input-form">
+                <input type="password" id="loginPass" placeholder="Senha (8 caracteres)" class="input-form">
+                <button class="btn-shop" id="doLogin" style="width:100%; margin-top:10px;">Entrar</button>
+            </div>
+
+            <div id="formRegister" style="display: none;">
+                <h2>Criar Conta</h2>
+                <input type="text" id="regNome" placeholder="Nome Completo (15 a 80 letras)" class="input-form">
+                
+                <div class="input-group">
+                    <input type="text" id="regCPF" placeholder="CPF (Apenas números)" maxlength="14" class="input-form">
+                    <input type="text" id="regPhone" placeholder="Telefone" maxlength="17" class="input-form">
+                </div>
+
+                <div class="input-group">
+                    <input type="text" id="regCEP" placeholder="CEP (Busca Automática)" maxlength="9" class="input-form">
+                    <input type="text" id="regRua" placeholder="Rua" class="input-form" readonly>
+                </div>
+                
+                <div class="input-group">
+                    <input type="text" id="regBairro" placeholder="Bairro" class="input-form" readonly>
+                    <input type="text" id="regCidade" placeholder="Cidade" class="input-form" readonly>
+                    <input type="text" id="regUF" placeholder="UF" style="width: 80px;" class="input-form" readonly>
+                </div>
+
+                <input type="text" id="regUser" placeholder="Usuário para Login (mín. 6 letras)" class="input-form">
+                
+                <div class="input-group">
+                    <input type="password" id="regPass" placeholder="Senha (mín. 8 chars)" class="input-form">
+                    <input type="password" id="regPassConfirm" placeholder="Confirmar Senha" class="input-form">
+                </div>
+
+                <button class="btn-shop" id="doRegister" style="width:100%; margin-top:10px;">Finalizar Cadastro</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
